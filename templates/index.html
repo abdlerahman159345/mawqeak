@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مَوقِعك | Mawqe'ak</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='bg.css') }}">
+</head>
+<body>
+  <header class="nav">
+    <div class="logo">📍 <span data-i18n="brand">مَوقِعك</span></div>
+    <button id="langBtn" class="ghost">English</button>
+  </header>
+
+  <section class="hero">
+    <h1 data-i18n="title">حلّل موقعك.. قبل ما تبدأ مشروعك</h1>
+    <p data-i18n="sub">اختار مكان على الخريطة ونوع مشروعك، ومَوقِعك يحسب المنافسة والطلب من بيانات OpenStreetMap الحقيقية ويطلعلك تقرير وتوصية.</p>
+  </section>
+
+  <main class="layout">
+    <section class="card form">
+      <h2 data-i18n="step1">١. حدد الموقع</h2>
+      <div class="row">
+        <input id="search" type="text" data-i18n-ph="searchPh" placeholder="ابحث عن مكان (مثلا: طلخا)">
+        <button id="searchBtn" data-i18n="search">بحث</button>
+      </div>
+      <ul id="results" class="suggest"></ul>
+      <p class="hint" data-i18n="clickHint">أو اضغط على الخريطة لاختيار النقطة.</p>
+
+      <h2 data-i18n="step2">٢. نوع المشروع</h2>
+      <select id="business">
+        {% for key, b in business_types.items() %}
+        <option value="{{ key }}" data-ar="{{ b.ar }}" data-en="{{ b.en }}">{{ b.ar }}</option>
+        {% endfor %}
+      </select>
+
+      <h2><span data-i18n="step3">٣. نصف قطر التحليل</span>: <b id="radiusVal">500</b> m</h2>
+      <input id="radius" type="range" min="200" max="1500" step="100" value="500">
+
+      <button id="analyze" class="primary" data-i18n="analyze" disabled>حلّل الموقع</button>
+      <p id="status" class="status"></p>
+    </section>
+
+    <section class="card mapcard"><div id="map"></div></section>
+  </main>
+
+  <section id="out" class="out hidden">
+    <div class="card scorecard">
+      <div class="gauge" id="gauge" dir="ltr"><span id="scoreNum">0</span><small>/100</small></div>
+      <div>
+        <div id="badge" class="badge"></div>
+        <ul id="takeaways" class="take"></ul>
+        <p id="reviewNote" class="hint"></p>
+      </div>
+    </div>
+    <div class="kpis">
+      <div class="card kpi"><b id="kComp">0</b><span data-i18n="kComp">منافسين</span></div>
+      <div class="card kpi"><b id="kNear">-</b><span data-i18n="kNear">أقرب منافس (م)</span></div>
+      <div class="card kpi"><b id="kTransit">0</b><span data-i18n="kTransit">محطات مواصلات</span></div>
+      <div class="card kpi"><b id="kAttr">0</b><span data-i18n="kAttr">أماكن جذب</span></div>
+      <div class="card kpi"><b id="kDemand">0</b><span data-i18n="kDemand">درجة الطلب</span></div>
+      <div class="card kpi"><b id="kCompIdx">0</b><span data-i18n="kCompIdx">مؤشر المنافسة</span></div>
+    </div>
+    <div class="card report" id="report"></div>
+  </section>
+
+  <footer data-i18n="footer">بيانات الخرائط © مساهمو OpenStreetMap · مشروع جامعي</footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
